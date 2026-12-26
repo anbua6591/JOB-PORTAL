@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HireBoard – Job Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong>HireBoard</strong>
+  <div><button id="themeBtn" class="plain">Dark mode</button><button id="postBtn">Post a job</button></div>
+</header>
+<section class="hero"><h1>Find your next job or internship</h1></section>
+<main>
+  <div class="filters">
+    <input id="search" type="search" placeholder="Search title, company or skill" aria-label="Search jobs">
+    <select id="type" aria-label="Job type">
+      <option value="">All types</option><option>Full-time</option><option>Internship</option><option>Part-time</option>
+    </select>
+    <select id="location" aria-label="Location"></select>
+    <label><input type="checkbox" id="savedOnly"> Saved only</label>
+  </div>
+  <p id="count" aria-live="polite"></p>
+  <ul id="jobs"></ul>
+</main>
+
+<dialog id="applyDialog">
+  <form id="applyForm" method="dialog">
+    <h2 id="applyTitle"></h2>
+    <input name="name" placeholder="Your name" required>
+    <input name="email" type="email" placeholder="Email" required>
+    <input name="resume" type="url" placeholder="Resume link (Drive, GitHub...)" required>
+    <button>Save application</button>
+    <button type="button" class="plain close">Cancel</button>
+  </form>
+</dialog>
+
+<dialog id="postDialog">
+  <form id="postForm" method="dialog">
+    <h2>Post a job</h2>
+    <input name="title" placeholder="Job title" required>
+    <input name="company" placeholder="Company" required>
+    <input name="location" placeholder="Location" required>
+    <select name="type"><option>Full-time</option><option>Internship</option><option>Part-time</option></select>
+    <input name="salary" placeholder="Salary or stipend" required>
+    <input name="skills" placeholder="Skills, separated by commas" required>
+    <button>Publish job</button>
+    <button type="button" class="plain close">Cancel</button>
+  </form>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
